@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { formatPKR } from "@/lib/money";
 import { useUi } from "@/store/ui";
 import type { DeliveryRates } from "@/lib/delivery";
+import { categoryMetaOf } from "@/content/catalog";
 
 export function ProductDetail({ product, rates, whatsapp }: { product: PublicProduct; rates: DeliveryRates; whatsapp: string }) {
   const router = useRouter();
@@ -175,7 +176,7 @@ export function ProductDetail({ product, rates, whatsapp }: { product: PublicPro
         </ul>
 
         <div className="prose-sm mt-10 max-w-none text-ink">
-          <h2 className="text-xl font-bold text-green-deep">About this ghee</h2>
+          <h2 className="text-xl font-bold text-green-deep">About this {categoryMetaOf(product).aboutNoun}</h2>
           {product.description.split(/\n\s*\n/).map((para, i) => (
             <p key={i} className="mt-3 leading-relaxed">{para}</p>
           ))}

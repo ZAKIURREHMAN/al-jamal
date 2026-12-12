@@ -23,9 +23,31 @@ export const SEO = {
     "best desi ghee in Pakistan",
     "pure desi ghee in Lahore",
     "desi ghee online delivery Lahore",
+    // Khalis Doodh (fresh cow milk)
+    "khalis doodh",
+    "خالص دودھ",
+    "تازہ دودھ",
+    "pure milk in Pakistan",
+    "fresh milk online",
+    "fresh milk delivery in Pakistan",
+    "online doodh delivery",
+    "fresh cow milk",
+    "pure milk price in Pakistan",
+    "buy fresh milk online",
+    "khalis milk",
+    // Homemade Saag (green saag)
+    "homemade saag",
+    "desi saag",
+    "گھر کا بنا ساگ",
+    "دیسی ساگ",
+    "traditional Pakistani saag",
+    "green saag",
+    "fresh saag online",
+    "buy homemade saag online",
+    "Pakistani saag delivery",
   ],
   defaultDescription:
-    "Pure desi ghee from Al Jamal, Lahore: cow ghee, buffalo ghee and hand-churned bilona ghee, slow-cooked from cultured butter. Cash on delivery across Pakistan.",
+    "Traditional Pakistani food from Al Jamal, Lahore: pure desi ghee slow-cooked from cultured butter, khalis doodh (fresh cow milk) and homemade green saag. Cash on delivery across Pakistan.",
   locale: "en_PK",
   city: "Lahore",
   region: "Punjab",
@@ -90,6 +112,17 @@ export function organizationJsonLd(s: StoreSettings) {
     ],
     contactPoint: [{ "@type": "ContactPoint", telephone: s.phone, contactType: "customer service", areaServed: "PK", availableLanguage: ["en", "ur"] }],
     sameAs: [s.facebook, s.instagram].filter(Boolean),
+    // States the three product categories as one entity fact, so search engines and AI answer
+    // engines do not have to infer the range from individual product pages.
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Al Jamal products",
+      itemListElement: [
+        { "@type": "OfferCatalog", name: "Desi Ghee", url: absoluteUrl("/products"), description: "Pure cow, buffalo and hand-churned bilona desi ghee, slow-cooked from cultured butter in Lahore." },
+        { "@type": "OfferCatalog", name: "Khalis Doodh", url: absoluteUrl("/khalis-doodh"), description: "Fresh cow's milk sold pure, with no water added and nothing mixed in." },
+        { "@type": "OfferCatalog", name: "Homemade Saag", url: absoluteUrl("/homemade-saag"), description: "Homemade green saag: fresh leafy greens slow-cooked the traditional way and packed to order." },
+      ],
+    },
   };
 }
 

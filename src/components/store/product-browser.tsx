@@ -5,26 +5,20 @@ import { Search, X } from "lucide-react";
 import type { PublicProduct } from "@/lib/products";
 import { ProductCard } from "./product-card";
 import { cn } from "@/lib/utils";
+import { KINDS as KIND_LIST, KIND_META, kindOf, type ProductKind } from "@/content/catalog";
 
-type Kind = "all" | "cow" | "buffalo" | "bilona";
+type Filter = "all" | ProductKind;
 type Sort = "featured" | "price-asc" | "price-desc" | "name";
 
-function kindOf(p: PublicProduct): Exclude<Kind, "all"> {
-  const s = `${p.slug} ${p.name}`.toLowerCase();
-  return s.includes("buffalo") ? "buffalo" : s.includes("bilona") ? "bilona" : "cow";
-}
-
-const KINDS: { id: Kind; label: string }[] = [
-  { id: "all", label: "All ghee" },
-  { id: "cow", label: "Cow ghee" },
-  { id: "buffalo", label: "Buffalo ghee" },
-  { id: "bilona", label: "Bilona ghee" },
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: "all", label: "All products" },
+  ...KIND_LIST.map((k) => ({ id: k as Filter, label: KIND_META[k].label })),
 ];
 
 /** Search, filter by type and sort the catalogue in the browser (the catalogue is small, so no round trips). */
 export function ProductBrowser({ products }: { products: PublicProduct[] }) {
   const [q, setQ] = useState("");
-  const [kind, setKind] = useState<Kind>("all");
+  const [kind, setKind] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("featured");
   const [inStockOnly, setInStockOnly] = useState(false);
 
@@ -53,14 +47,14 @@ export function ProductBrowser({ products }: { products: PublicProduct[] }) {
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search ghee, e.g. buffalo 1kg"
+            placeholder="Search products, e.g. buffalo ghee 1kg"
             aria-label="Search products"
             className="h-11 w-full rounded-full border border-line bg-cream pl-11 pr-10 text-sm text-charcoal placeholder:text-muted focus:border-green focus:outline-none focus:ring-2 focus:ring-green/20"
           />
           {q && <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted hover:text-charcoal"><X className="h-4 w-4" /></button>}
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by type">
-          {KINDS.filter((k) => k.id === "all" || available.has(k.id)).map((k) => (
+          {FILTERS.filter((k) => k.id === "all" || available.has(k.id as ProductKind)).map((k) => (
             <button key={k.id} type="button" onClick={() => setKind(k.id)} aria-pressed={kind === k.id} className={cn("h-10 rounded-full px-4 text-sm font-semibold ring-1 transition", kind === k.id ? "bg-green text-white ring-green" : "bg-white text-ink ring-line hover:ring-green")}>
               {k.label}
             </button>

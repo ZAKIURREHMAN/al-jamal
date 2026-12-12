@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { Hero } from "@/components/home/hero";
 import { WhyChoose } from "@/components/home/why-choose";
 import { Story } from "@/components/home/story";
@@ -44,6 +45,13 @@ export default function HomePage() {
           <div className="mt-10 text-center">
             <ButtonLink href="/products" variant="secondary">View all products</ButtonLink>
           </div>
+          <p className="mt-8 text-center text-ink">
+            Also from Al Jamal:{" "}
+            <Link href="/khalis-doodh" className="font-semibold text-green-deep underline decoration-gold underline-offset-4">khalis doodh</Link>
+            {" "}— fresh cow milk with nothing added — and{" "}
+            <Link href="/homemade-saag" className="font-semibold text-green-deep underline decoration-gold underline-offset-4">homemade green saag</Link>,
+            slow-cooked the way it is made at home.
+          </p>
         </Container>
       </section>
       <WhyChoose />

@@ -12,17 +12,17 @@ export function Hero() {
         <div className="order-2 lg:order-1">
           <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep">Small-batch · Slow-cooked · Pakistan</p>
           <h1 className="animate-fade-up delay-100 mt-4 text-4xl font-bold leading-[1.1] text-green-deep sm:text-5xl lg:text-6xl">
-            Pure Desi Ghee, <span className="text-gold">Made with Tradition.</span>
+            Pure Desi Ghee, Doodh &amp; Saag, <span className="text-gold">Made with Tradition.</span>
           </h1>
           <p className="animate-fade-up delay-200 mt-6 max-w-xl text-lg leading-relaxed text-ink">
-            Pure desi ghee made in Lahore from fresh cultured butter, simmered slowly over a low flame until golden and fragrant — the way our grandmothers made it. No additives, no shortcuts. Cash on delivery across Pakistan.
+            Pure desi ghee made in Lahore from fresh cultured butter, simmered slowly until golden and fragrant — the way our grandmothers made it. Alongside it, khalis doodh and homemade saag, prepared the same traditional way. No additives, no shortcuts. Cash on delivery across Pakistan.
           </p>
           <div className="animate-fade-up delay-300 mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/products" size="lg">Shop Now</ButtonLink>
             <ButtonLink href="/about" variant="secondary" size="lg">Discover Our Story</ButtonLink>
           </div>
           <ul className="animate-fade-up delay-300 mt-10 grid max-w-lg grid-cols-1 gap-3 text-sm text-ink sm:grid-cols-3">
-            <li className="flex items-center gap-2"><Leaf className="h-4 w-4 text-green" /> Only cultured butter</li>
+            <li className="flex items-center gap-2"><Leaf className="h-4 w-4 text-green" /> Nothing added</li>
             <li className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-green" /> Traditional method</li>
             <li className="flex items-center gap-2"><Truck className="h-4 w-4 text-green" /> Cash on delivery</li>
           </ul>

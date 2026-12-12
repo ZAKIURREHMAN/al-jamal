@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(NEXT_PUBLIC_SITE_URL=\"https://al-jamal.shop\" npx next build)",
+      "Bash(grep -v \"^$\")",
+      "Bash(grep -iE '\\\\.create|\\\\.update|\\\\.delete|\\\\.upsert|createMany|updateMany|deleteMany|migrate|priceCents|$executeRaw')",
+      "Bash(echo \"tsc=$?\")",
+      "Bash(docker build *)",
+      "Bash(echo \"DOCKER BUILD EXIT=$?\")"
+    ]
+  }
+}

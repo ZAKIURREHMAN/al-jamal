@@ -5,6 +5,6 @@
 export const storeConfig = {
   name: "Al Jamal Desi Ghee",
   shortName: "Al Jamal",
-  tagline: "Pure Desi Ghee, Made with Tradition.",
+  tagline: "Pure Desi Ghee, Doodh & Saag — Made with Tradition.",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
 };

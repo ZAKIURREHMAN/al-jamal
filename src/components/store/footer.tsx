@@ -13,7 +13,7 @@ export async function Footer() {
           <div className="space-y-4">
             <Logo light height={34} />
             <p className="max-w-xs text-sm leading-relaxed text-white/85">
-              Pure desi ghee slow-cooked from cultured butter in small batches in Lahore. Cow ghee, buffalo ghee and bilona ghee delivered across Pakistan — pay on delivery.
+              Traditional Pakistani food made in Lahore: pure desi ghee slow-cooked from cultured butter, khalis doodh and homemade green saag. Delivered across Pakistan — pay on delivery.
             </p>
             <div className="flex gap-2">
               {s.facebook && <a href={s.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="rounded-full bg-white/10 p-2.5 transition hover:bg-gold hover:text-charcoal"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8h3.3z"/></svg></a>}
@@ -25,6 +25,8 @@ export async function Footer() {
             <h3 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold">Shop</h3>
             <ul className="space-y-2.5 text-sm text-white/80">
               <li><Link href="/products" className="hover:text-white">All Products</Link></li>
+              <li><Link href="/khalis-doodh" className="hover:text-white">Khalis Doodh (Fresh Milk)</Link></li>
+              <li><Link href="/homemade-saag" className="hover:text-white">Homemade Green Saag</Link></li>
               <li><Link href="/cart" className="hover:text-white">Your Cart</Link></li>
               <li><Link href="/track" className="hover:text-white">Track an Order</Link></li>
             </ul>
