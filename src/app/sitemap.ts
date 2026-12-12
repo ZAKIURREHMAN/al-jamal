@@ -18,6 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       images: p.images.map((i) => absoluteUrl(i.url)),
     })),
+    { url: absoluteUrl("/khalis-doodh"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/homemade-saag"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/desi-ghee-lahore"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/contact"), lastModified: now, changeFrequency: "monthly", priority: 0.5 },

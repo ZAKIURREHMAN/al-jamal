@@ -1,4 +1,5 @@
 import type { FAQ } from "@/lib/seo";
+import { kindOf } from "./catalog";
 
 /** General FAQs shown on the homepage (also used for FAQPage structured data). */
 export const homeFaqs: FAQ[] = [
@@ -21,6 +22,10 @@ export const homeFaqs: FAQ[] = [
   {
     q: "How should I store desi ghee and how long does it last?",
     a: "Keep the jar sealed in a cool, dry cupboard away from sunlight and always use a clean, dry spoon. Ghee does not need refrigeration. The best-before date is printed on every jar.",
+  },
+  {
+    q: "What does Al Jamal sell besides desi ghee?",
+    a: "Al Jamal sells three things, all made the traditional way in Lahore and delivered across Pakistan: pure desi ghee (cow, buffalo and hand-churned bilona), Khalis Doodh — fresh cow's milk with nothing added — and Homemade Saag, fresh green saag cooked slowly the way it is made at home.",
   },
   {
     q: "How can I buy desi ghee online and pay?",
@@ -105,8 +110,85 @@ export const generalProductFaqs: FAQ[] = [
   },
 ];
 
-export function productFaqsFor(slug: string): FAQ[] {
-  const s = slug.toLowerCase();
-  const typeFaqs = s.includes("buffalo") ? buffaloGheeFaqs : s.includes("bilona") ? bilonaGheeFaqs : cowGheeFaqs;
-  return [...typeFaqs, ...generalProductFaqs];
+/** Khalis Doodh (fresh cow milk) FAQs — product page and the /khalis-doodh landing page. */
+export const doodhFaqs: FAQ[] = [
+  {
+    q: "What is khalis doodh?",
+    a: "Khalis doodh means pure, unmixed milk: milk sold as it comes, with no water added and nothing blended in to stretch it further. Al Jamal Khalis Doodh is fresh cow's milk — the same milk we culture and churn for our desi ghee.",
+  },
+  {
+    q: "How can I order fresh milk online in Pakistan?",
+    a: "Open the Khalis Doodh product page, choose the pack you want, add it to your cart and check out with your name, phone number and address. We call to confirm every order, and you pay cash when it arrives. You can also order on WhatsApp.",
+  },
+  {
+    q: "What quantities of milk can I order?",
+    a: "Every pack size we currently offer is listed on the Khalis Doodh product page with its price in rupees. If you need a larger or a regular standing quantity, message us on WhatsApp and we will arrange it.",
+  },
+  {
+    q: "How is the milk delivered?",
+    a: "Milk is packed fresh for your order and sent out on the delivery run for your city. We confirm by phone first and tell you which day to expect it. Delivery is available across Pakistan and is always cash on delivery.",
+  },
+  {
+    q: "How should I store fresh milk after it arrives?",
+    a: "Refrigerate it as soon as it is delivered and keep it covered. Many households prefer to boil fresh milk before use; let it cool and return it to the fridge straight away.",
+  },
+  {
+    q: "What is the price of Al Jamal khalis doodh?",
+    a: "The current price for each pack is shown in Pakistani rupees on the Khalis Doodh product page. Prices are the same nationwide, and your cart shows the delivery charge before you confirm.",
+  },
+];
+
+/** Homemade Saag (green saag) FAQs — product page and the /homemade-saag landing page. */
+export const saagFaqs: FAQ[] = [
+  {
+    q: "What is homemade saag?",
+    a: "Saag is leafy winter greens cooked down slowly, a staple of Punjabi homes. Al Jamal Homemade Saag is fresh green saag: the greens are cleaned, chopped and slow-cooked the way it is made at home, then packed so you only need to heat it and serve.",
+  },
+  {
+    q: "What is Al Jamal saag made from?",
+    a: "It is made from fresh green saag, cooked slowly in the traditional style. For the exact greens and everything else in the current batch, message us on WhatsApp and we will tell you.",
+  },
+  {
+    q: "How can I order homemade saag online?",
+    a: "Choose a pack on the Homemade Saag product page, add it to your cart and check out with your name, phone number and address. We confirm by phone, deliver across Pakistan, and you pay the rider in cash.",
+  },
+  {
+    q: "How should I store the saag?",
+    a: "Refrigerate it as soon as it arrives and reheat only the portion you want to serve. Keep the rest covered and use a clean spoon each time.",
+  },
+  {
+    q: "How is the saag delivered?",
+    a: "Saag is packed after cooking and sent out on the delivery run for your city. Your order is confirmed by phone first and we tell you which day to expect it. Delivery is available across Pakistan, cash on delivery.",
+  },
+  {
+    q: "What is the price of Al Jamal homemade saag?",
+    a: "Each pack and its price in Pakistani rupees is listed on the Homemade Saag product page. Prices are the same across Pakistan; your cart shows the delivery charge before you confirm the order.",
+  },
+];
+
+/** Packing and delivery FAQs for the fresh (non-shelf-stable) products, in place of the ghee pair above. */
+export const freshProductFaqs: FAQ[] = [
+  {
+    q: "Is this a fresh product?",
+    a: "Yes. Unlike our ghee, which keeps in the cupboard, this is a fresh item packed for your order rather than held in stock. That is why we confirm the delivery day with you by phone.",
+  },
+  {
+    q: "Can I order this together with desi ghee?",
+    a: "Yes. Add both to the same cart and check out once. If the fresh item and the ghee go out separately for your city we will say so when we call, and you still pay once, on delivery.",
+  },
+];
+
+export function productFaqsFor(slug: string, name?: string): FAQ[] {
+  switch (kindOf({ slug, name })) {
+    case "buffalo":
+      return [...buffaloGheeFaqs, ...generalProductFaqs];
+    case "bilona":
+      return [...bilonaGheeFaqs, ...generalProductFaqs];
+    case "doodh":
+      return [...doodhFaqs, ...freshProductFaqs];
+    case "saag":
+      return [...saagFaqs, ...freshProductFaqs];
+    default:
+      return [...cowGheeFaqs, ...generalProductFaqs];
+  }
 }
